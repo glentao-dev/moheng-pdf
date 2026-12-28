@@ -1,0 +1,14 @@
+Ghostscript 10.x — Third-party notice
+====================================
+
+The portable bundle may include an unmodified Ghostscript runtime used
+as an optional local tool for PDF/A conversion and image-recompression
+profiles. Ghostscript is distributed under the GNU AGPL v3 (or a
+commercial license from Artifex). The full license text ships with the
+tool as app/vendor/tools/gs/doc/COPYING and licenses/Ghostscript-COPYING.txt.
+
+Project: https://ghostscript.com/  https://github.com/ArtifexSoftware/ghostpdl
+License:  https://www.gnu.org/licenses/agpl-3.0.html
+
+Source availability for the AGPL-covered Ghostscript component:
+https://github.com/ArtifexSoftware/ghostpdl

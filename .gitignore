@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+
+# Node / web
+node_modules/
+
+# Local generated artifacts
+release*/
+releases/
+.cache/
+.build/
+.shots/
+shots/
+.dev*/
+target/
+dist/
+coverage/
+*.log
+*.tmp
+*.bak
+
+# Binaries / packages / signing material
+*.exe
+*.dll
+*.so
+*.dylib
+*.zip
+*.7z
+*.msi
+*.pfx
+*.p12
+*.cer
+*.key
+*.pem
+
+# Vendored binaries / runtimes
+vendor/
+app/
+desktop/lib/*
+!desktop/lib/README.md
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*

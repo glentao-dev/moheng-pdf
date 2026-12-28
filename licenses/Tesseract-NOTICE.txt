@@ -1,0 +1,13 @@
+Tesseract OCR 5.x — Third-party notice
+======================================
+
+Tesseract OCR is distributed under the Apache License, Version 2.0.
+Project: https://github.com/tesseract-ocr/tesseract
+License:  https://www.apache.org/licenses/LICENSE-2.0
+
+The portable bundle may include tesseract.exe, its runtime DLLs and
+language data (eng, chi_sim, chi_tra, jpn, kor, osd and others).
+Language data files are published by the tessdata projects under their
+respective Apache-2.0 licenses.
+
+This product uses Tesseract only as an optional local OCR engine.

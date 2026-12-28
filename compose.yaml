@@ -1,0 +1,15 @@
+services:
+  mohpdf:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: moheng-pdf:4.0.0
+    container_name: mohpdf
+    ports:
+      - "8787:8787"
+    volumes:
+      - mohpdf-data:/data
+    restart: unless-stopped
+
+volumes:
+  mohpdf-data:

@@ -1,0 +1,73 @@
+/* 墨衡 PDF 5.5 · 页面设置面板与阅读台全能编辑工具条 */
+.modal-card.page-setup-modal { width: min(1000px, 96vw); max-width: 1000px; }
+.ps-body { display: flex; gap: 16px; padding: 14px 20px 16px; min-height: 430px; }
+.ps-nav { width: 148px; flex-shrink: 0; display: flex; flex-direction: column; gap: 3px; border-right: 1px solid var(--line, #e7e2d9); padding-right: 12px; }
+.ps-nav-btn { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; text-align: left; font-size: 13px; color: var(--ink-2, #443a30); background: transparent; border: 0; cursor: pointer; white-space: nowrap; }
+.ps-nav-btn:hover { background: #f4efe6; }
+.ps-nav-btn.active { background: var(--accent-soft, #fde7de); color: var(--accent-deep, #9a3412); font-weight: 700; }
+.ps-nav-btn .ico { flex-shrink: 0; }
+.ps-pane { flex: 1; min-width: 0; overflow: auto; max-height: 68vh; padding-right: 4px; }
+.ps-form { display: flex; flex-direction: column; gap: 12px; }
+.ps-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ps-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ps-grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ps-check { display: flex; align-items: flex-end; padding-bottom: 8px; }
+.ps-check label { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+.ps-note { font-size: 12px; color: var(--muted, #7a6c5c); line-height: 1.65; background: #faf6ee; border: 1px solid #efe7d8; border-radius: 9px; padding: 8px 11px; }
+.ps-note b { color: #5a4632; }
+.ps-note code { background: #f1e7d6; padding: 0 4px; border-radius: 3px; font-size: 11.5px; }
+.ps-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; flex-wrap: wrap; }
+.ps-section { border: 1px solid var(--line, #e5ded1); border-radius: 10px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 10px; background: #fffdf8; }
+.ps-section-title { font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; color: #3b2f25; }
+.ps-hint { font-size: 11.5px; color: #8a7f73; margin-top: 3px; line-height: 1.5; }
+.ps-preset { font-size: 12px; color: #8a7f73; font-weight: 400; margin-left: 6px; }
+.ps-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 10px; background: #eef2ff; color: #3730a3; font-size: 11px; }
+.ps-list { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #5b4a38; }
+.ps-list-item { display: flex; align-items: center; gap: 6px; background: #f7f1e6; border-radius: 6px; padding: 4px 8px; }
+.ps-file-btn { position: relative; overflow: hidden; display: inline-flex; }
+.ps-file-btn input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 100px; }
+
+/* ── 阅读台浮动编辑条 ── */
+.ps-float { position: fixed; left: 50%; bottom: 58px; transform: translateX(-50%); z-index: 1200; background: #fffdf8; border: 1px solid #e2d4bf; border-radius: 14px; box-shadow: 0 16px 44px rgba(40, 30, 15, .28); padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; max-width: min(1240px, 96vw); }
+.ps-float[hidden] { display: none; }
+.ps-float .psf-field { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: #7d6f5f; }
+.ps-float .psf-field select, .ps-float .psf-field input[type=number], .ps-float .psf-field input[type=text] { height: 30px; border: 1px solid #d8cbb8; border-radius: 7px; padding: 0 6px; font-size: 12.5px; background: #fff; color: #2d241b; }
+.ps-float textarea { min-width: 240px; height: 52px; border: 1px solid #d8cbb8; border-radius: 8px; padding: 6px 8px; font-size: 13px; resize: vertical; background: #fff; color: #2d241b; }
+.ps-float input[type=color] { width: 40px; height: 30px; border: 1px solid #d8cbb8; border-radius: 7px; padding: 2px; background: #fff; }
+.ps-float .psf-checks { display: flex; gap: 9px; align-items: center; font-size: 12.5px; padding-bottom: 6px; color: #4a3b2c; }
+.ps-float .psf-checks label { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
+.ps-float .psf-tip { width: 100%; font-size: 11.5px; color: #8a7f73; line-height: 1.5; }
+.ps-float .psf-btns { display: flex; gap: 6px; align-items: center; padding-bottom: 2px; }
+.ps-float .psf-title { font-weight: 700; font-size: 12.5px; color: #5b3a1e; padding-bottom: 7px; display: flex; align-items: center; gap: 5px; }
+
+/* ── 页面上的交互标记 ── */
+.ps-type-marker { position: absolute; width: 2px; height: 22px; background: #2563eb; z-index: 60; pointer-events: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .7); animation: ps-blink 1s steps(2) infinite; }
+.ps-type-marker::before { content: '⌨ 落点'; position: absolute; left: 4px; top: -19px; font-size: 11px; color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+@keyframes ps-blink { 50% { opacity: .35; } }
+.ps-hl-sel { position: absolute; border: 1.5px dashed #d97706; background: rgba(255, 224, 102, .35); pointer-events: none; z-index: 55; }
+.ps-type-mode #pageSurface { cursor: text; }
+.ps-hl-mode #pageSurface { cursor: crosshair; }
+.ps-obj-mode #pageSurface { cursor: pointer; }
+.ps-type-mode #pageSurface .text-layer, .ps-hl-mode #pageSurface .text-layer, .ps-obj-mode #pageSurface .text-layer { pointer-events: none; }
+.ps-object-layer { position: absolute; inset: 0; z-index: 58; pointer-events: none; }
+.ps-obj-box { position: absolute; border: 1.5px dashed #2563eb; background: rgba(37, 99, 235, .08); pointer-events: auto; cursor: pointer; border-radius: 3px; padding: 0; min-width: 6px; min-height: 6px; }
+.ps-obj-box:hover { background: rgba(37, 99, 235, .22); border-color: #1d4ed8; }
+.ps-obj-box span { position: absolute; left: 0; top: -18px; font-size: 10.5px; line-height: 16px; background: #2563eb; color: #fff; padding: 0 5px; border-radius: 3px; white-space: nowrap; max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+.ps-obj-preview { max-width: 100%; max-height: 200px; border: 1px solid #e2d4bf; border-radius: 8px; background: #fff; display: block; margin: 4px auto; }
+.ps-obj-row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+.ps-obj-row .field { flex: 1; min-width: 90px; }
+.ps-status-line { font-size: 12px; color: #7a6c5c; }
+
+/* ── 就地编辑文本块（编辑对象 → 点击文本块） ── */
+.ps-inline-editor { position: fixed; z-index: 1300; background: #fffdf8; border: 2px solid #2563eb; border-radius: 10px; box-shadow: 0 18px 44px rgba(20, 40, 80, .32); padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 7px; cursor: default; color: #2d241b; }
+.ps-inline-editor .psie-title { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: #1e3a8a; white-space: nowrap; }
+.ps-inline-editor .psie-hint { font-weight: 400; color: #7a8699; font-size: 11px; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+.ps-inline-editor .psie-x { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: 0; border-radius: 6px; background: transparent; color: #64748b; cursor: pointer; }
+.ps-inline-editor .psie-x:hover { background: #e8eef8; color: #1e3a8a; }
+.ps-inline-editor .psie-bar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 11.5px; color: #51607a; }
+.ps-inline-editor .psie-bar select, .ps-inline-editor .psie-bar input[type=number] { height: 27px; border: 1px solid #cfd8e3; border-radius: 5px; font-size: 12px; padding: 0 4px; background: #fff; color: #1f2937; }
+.ps-inline-editor .psie-bar input[type=number] { width: 58px; }
+.ps-inline-editor .psie-bar input[type=color] { width: 30px; height: 27px; padding: 1px; border: 1px solid #cfd8e3; border-radius: 5px; background: #fff; cursor: pointer; }
+.ps-inline-editor .psie-bar label { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
+.ps-inline-editor textarea { width: 100%; min-height: 84px; max-height: 300px; border: 1px solid #c9d6e8; border-radius: 6px; padding: 5px 7px; resize: vertical; background: #fff; color: #111827; line-height: 1.35; box-sizing: border-box; }
+.ps-inline-editor .psie-actions { display: flex; gap: 6px; align-items: center; }

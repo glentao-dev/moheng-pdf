@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "墨衡 PDF · 多端阅读与文档工作台",
+  "short_name": "墨衡 PDF",
+  "description": "以当前文档为中心的本地优先 PDF 工作台：阅读、翻译、版本、无损压缩、电子书、OCR、格式转换。支持桌面、平板与手机触控。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#eef2f4",
+  "theme_color": "#142a3b",
+  "categories": ["productivity", "utilities", "books"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "文档阅读", "short_name": "阅读", "url": "/?tab=read", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "电子书书房", "short_name": "书房", "url": "/?tab=ebooks", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "无损极限压缩", "short_name": "压缩", "url": "/?tab=tools", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

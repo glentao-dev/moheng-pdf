@@ -1,0 +1,11 @@
+{
+  "id": "sample-backend-stats",
+  "name": "示例：后端统计接口",
+  "version": "1.0.0",
+  "description": "内置示例扩展（前后端）：backend.py 注册 /api/ext/sample-backend-stats/stats，前端按钮调用后显示当前文档页数、版本与可编辑文字块数量。",
+  "author": "墨衡 PDF",
+  "main": "main.js",
+  "backend": "backend.py",
+  "icon": "engine",
+  "suiteTab": "home"
+}

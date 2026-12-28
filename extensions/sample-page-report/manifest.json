@@ -1,0 +1,10 @@
+{
+  "id": "sample-page-report",
+  "name": "示例：文档概览",
+  "version": "1.0.0",
+  "description": "内置示例扩展：在套件工作区功能区增加「文档概览」按钮，显示当前文档页数、版本、目录与统计。",
+  "author": "墨衡 PDF",
+  "main": "main.js",
+  "icon": "spark",
+  "suiteTab": "home"
+}

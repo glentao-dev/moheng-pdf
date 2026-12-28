@@ -1,0 +1,78 @@
+/* 墨衡 5.4 · 文件标签栏 / 保存另存为中心 / 页面缩略图总览 */
+/* ── 文件栏（每个打开文件独立标签） ── */
+.doc-tabs-bar { height: 38px; flex-shrink: 0; display: flex; align-items: center; gap: 5px; padding: 4px 14px 4px 18px; background: #f4f1ea; border-bottom: 1px solid var(--line); overflow-x: auto; overflow-y: hidden; position: relative; z-index: 19; scrollbar-width: thin; }
+.doc-tabs-bar::-webkit-scrollbar { height: 3px; }
+.doc-tab { display: flex; align-items: center; height: 29px; max-width: 238px; flex-shrink: 0; border-radius: 9px; border: 1px solid transparent; color: #69766e; transition: background .14s, border-color .14s, box-shadow .14s, color .14s; }
+.doc-tab:hover { background: #ebe7dd; color: var(--ink); }
+.doc-tab.active { background: #fffdf8; border-color: #dcd3c4; color: var(--ink); box-shadow: 0 2px 7px rgba(55, 43, 24, .075); }
+.doc-tab-main { height: 100%; min-width: 0; padding: 0 3px 0 9px; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: inherit; }
+.doc-tab-main .ico { color: #8c9a91; flex-shrink: 0; }
+.doc-tab.active .doc-tab-main .ico { color: var(--accent); }
+.doc-tab-title { min-width: 26px; max-width: 158px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-tab-dirty { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; box-shadow: 0 0 0 2px rgba(207, 91, 63, .12); }
+.doc-tab-kind { font-style: normal; font-size: 8px; font-weight: 600; color: #7f8b82; background: #ebe6db; padding: 1px 4px; border-radius: 4px; flex-shrink: 0; }
+.doc-tab-close { width: 24px; height: 24px; margin-right: 2px; border-radius: 7px; display: grid; place-items: center; color: #989586; flex-shrink: 0; transition: background .12s, color .12s; }
+.doc-tab-close:hover { background: #f7e3dc; color: #b24735; }
+.doc-tab-home { height: 29px; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; padding: 0 11px; border-radius: 9px; border: 1px solid transparent; color: #69766e; font-size: 11px; font-weight: 600; }
+.doc-tab-home:hover { background: #ebe7dd; color: var(--ink); }
+.doc-tab-home.active { background: var(--ink); color: #fff8ec; box-shadow: 0 3px 9px rgba(23, 32, 29, .18); }
+.doc-tab-home-ico { display: inline-flex; }
+.doc-tab-add { height: 28px; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border-radius: 8px; border: 1px dashed #cfc5b4; background: rgba(255, 253, 248, .5); color: #66746b; font-size: 10.5px; font-weight: 600; }
+.doc-tab-add:hover { background: #fffdf8; border-color: #c49d88; color: var(--accent-deep); }
+.doc-tab-empty { font-size: 10px; color: #989385; white-space: nowrap; padding-left: 5px; letter-spacing: .15px; }
+body.focus-reading .doc-tabs-bar { display: none; }
+
+/* ── 保存 / 另存为中心 ── */
+.modal-card.save-center-modal { width: min(720px, 94vw); max-width: 720px; }
+.save-center-body { padding: 15px 22px 5px; }
+.save-center-sec { border: 1px solid #e8e0d3; border-radius: 13px; background: #fffdf9; padding: 13px 15px 13px; margin-bottom: 12px; }
+.save-sec-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+.save-step { width: 25px; height: 25px; border-radius: 8px; display: grid; place-items: center; background: var(--ink); color: #fff6e8; font: 700 10px/1 var(--num); flex-shrink: 0; }
+.save-sec-head h3 { margin: 1px 0 3px; font: 700 14px/1.4 var(--serif); letter-spacing: .4px; color: var(--ink); }
+.save-sec-head p { margin: 0; font-size: 10.5px; line-height: 1.65; color: #839086; }
+.save-inline { display: flex; align-items: center; gap: 8px; }
+.save-inline .input { flex: 1; min-width: 0; }
+.save-inline .btn { flex-shrink: 0; }
+.save-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.save-target-row { display: flex; align-items: center; gap: 8px; }
+.save-target-row .input { flex: 1; min-width: 0; font-size: 11px; }
+.save-target-row .btn { flex-shrink: 0; }
+.save-center-note { display: flex; align-items: flex-start; gap: 7px; margin-top: 3px; padding: 8px 10px; border: 1px solid #ebe2d4; border-radius: 9px; background: #f8f4ec; color: #76837a; font-size: 10.5px; line-height: 1.7; }
+.save-center-note .ico { color: var(--teal); flex-shrink: 0; margin-top: 2px; }
+.save-center-modal .modal-actions { padding: 9px 0 8px; margin-top: 1px; }
+@media (max-width: 720px) { .save-grid { grid-template-columns: 1fr; } .save-inline { flex-wrap: wrap; } }
+
+/* ── 页面缩略图总览（缩小到 ≤70% 自动显示全部页面） ── */
+.pages-overview-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #e9e5dd; }
+.pages-overview { flex: 1; min-height: 0; overflow: auto; padding: 19px 24px 36px; background-color: #eae6de; background-image: radial-gradient(rgba(85, 73, 55, .095) .65px, transparent .65px); background-size: 21px 21px; }
+.overview-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 15px; }
+.overview-kicker { display: block; font: 700 8.5px/1.2 var(--num); letter-spacing: 1.8px; color: var(--accent-deep); margin-bottom: 5px; }
+.overview-head h2 { margin: 0 0 5px; font: 700 22px/1.3 var(--serif); letter-spacing: .6px; color: var(--ink); }
+.overview-head h2 em { font-style: normal; color: var(--accent); font-family: var(--num); font-size: 17px; margin-left: 5px; }
+.overview-head p { margin: 0; max-width: 600px; font-size: 10.5px; line-height: 1.75; color: #6c7a71; }
+.overview-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.overview-zoom { display: inline-flex; align-items: center; height: 27px; padding: 0 8px; border-radius: 7px; background: var(--accent-soft); border: 1px solid var(--accent-line); color: var(--accent-deep); font: 700 10px/1 var(--num); }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; align-items: start; }
+.overview-thumb { position: relative; padding: 8px 8px 7px; border-radius: 11px; border: 1px solid #ddd4c6; background: #fffdf8; box-shadow: 0 4px 13px rgba(52, 39, 22, .075); cursor: grab; user-select: none; transition: transform .15s, box-shadow .15s, border-color .15s, opacity .15s; }
+.overview-thumb:hover { transform: translateY(-2px); border-color: #d2ad99; box-shadow: 0 9px 20px rgba(52, 39, 22, .12); }
+.overview-thumb.is-current { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(207, 91, 63, .1), 0 7px 17px rgba(52, 39, 22, .09); }
+.overview-thumb.is-selected { background: #fff8f2; }
+.overview-cover { overflow: hidden; border: 1px solid #ddd3c4; border-radius: 4px; background: #f1ede4; aspect-ratio: 210 / 297; display: flex; align-items: flex-start; justify-content: center; }
+.overview-cover img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: top center; background: #fff; pointer-events: none; }
+.overview-foot { display: flex; align-items: center; gap: 5px; margin-top: 7px; }
+.overview-no { min-width: 18px; font: 700 9px/1 var(--num); letter-spacing: .4px; color: #8d7c68; }
+.overview-label { flex: 1; min-width: 0; font-size: 9.5px; color: #707c74; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.overview-check { width: 22px; height: 22px; padding: 0; border-radius: 7px; border: 1.5px solid #c6b6a2; background: #fffdf8; display: grid; place-items: center; color: #fff; flex-shrink: 0; }
+.overview-check.on { background: var(--teal); border-color: var(--teal); }
+.overview-footnote { display: flex; align-items: center; gap: 6px; margin-top: 17px; color: #8a887b; font-size: 10px; }
+.overview-footnote .ico { color: var(--teal); }
+.overview-thumb.ov-dragging { opacity: .32; transform: scale(.97); cursor: grabbing; box-shadow: none; }
+.overview-thumb.ov-drop-before::before, .overview-thumb.ov-drop-after::after { content: ""; position: absolute; left: 7px; right: 7px; height: 3px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 0 2px rgba(207, 91, 63, .14); z-index: 6; pointer-events: none; }
+.overview-thumb.ov-drop-before::before { top: -8px; }
+.overview-thumb.ov-drop-after::after { bottom: -8px; }
+@media (max-width: 1360px) {
+  .doc-tabs-bar { padding-left: 12px; padding-right: 10px; }
+  .doc-tab-title { max-width: 118px; }
+  .overview-grid { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
+  .pages-overview { padding: 16px 18px 30px; }
+}

@@ -1,0 +1,80 @@
+/* 墨衡 5.2 · 合并组装台来源文件管理、右键菜单与自适应列宽 */
+.merge-grid { min-width: 0; }
+.merge-library, .merge-pages, .merge-sequence { min-width: 0; }
+
+.lib-manage { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 8px 10px 7px; flex-shrink: 0; }
+.merge-checkall { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px; border-radius: 7px; border: 1px solid #dcd3c5; background: #fffdf9; color: #65736b; font-size: 10px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+.merge-checkall:hover { background: #fff; border-color: #cbbba7; color: var(--ink); }
+.merge-checkall.on { background: var(--teal-soft); border-color: #c5ded5; color: #1f6c61; }
+.lib-count { flex: 1; min-width: 54px; font-size: 9.5px; color: #8d958c; white-space: nowrap; }
+.lib-manage .btn.xs { height: 26px; padding: 0 8px; font-size: 10px; flex: 0 0 auto; white-space: nowrap; }
+.lib-manage .btn[disabled] { opacity: .42; }
+
+.merge-library .merge-source-list { flex: 1; min-height: 120px; overflow: auto; padding: 8px 9px; display: flex; flex-direction: column; gap: 6px; background: #faf7f0; border-top: 1px solid #eee6d9; border-bottom: 1px solid #eee6d9; }
+.merge-library .lib-list:has(#mergeDocSelect) { padding: 8px 10px 0; flex-shrink: 0; }
+.merge-library .lib-select { height: 32px; font-size: 10.5px; }
+.merge-doc { position: relative; display: flex; align-items: center; gap: 8px; padding: 7px 7px 7px 8px; border: 1px solid #e2d9cb; border-radius: 11px; background: #fffdf8; cursor: pointer; flex-shrink: 0; transition: border-color .15s, box-shadow .15s, background .15s, transform .15s; }
+.merge-doc:hover { border-color: #d3b39f; box-shadow: 0 4px 12px rgba(55, 43, 24, .075); transform: translateY(-1px); }
+.merge-doc.active { border-color: var(--accent); background: linear-gradient(135deg, #fff6ef, #fffdf8); box-shadow: 0 0 0 2px rgba(207, 91, 63, .08); }
+.merge-doc.checked { background: #fdf7ef; border-color: #c9b79f; }
+.merge-doc.active.checked { border-color: var(--accent); }
+.merge-doc-check { width: 20px; height: 20px; padding: 0; border-radius: 6px; border: 1.5px solid #c9bda9; background: #fff; display: grid; place-items: center; color: #fff; flex-shrink: 0; transition: background .15s, border-color .15s, transform .12s; }
+.merge-doc-check:hover { border-color: var(--teal); transform: scale(1.05); }
+.merge-doc-check.on { background: var(--teal); border-color: var(--teal); box-shadow: 0 2px 5px rgba(38, 119, 109, .2); }
+.merge-doc-cover { width: 34px; height: 46px; border-radius: 3px; border: 1px solid #dcd3c5; background: #f4f0e7; overflow: hidden; flex-shrink: 0; display: grid; place-items: center; box-shadow: 0 2px 5px rgba(58, 42, 22, .08); }
+.merge-doc-cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.merge-doc-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.merge-doc-copy b { display: block; color: var(--ink); font-size: 11.5px; line-height: 1.45; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.merge-doc-copy span { display: block; color: #8b948b; font-size: 9.5px; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.merge-doc.active .merge-doc-copy b { color: #7f3828; }
+.merge-doc-more { width: 23px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 7px; color: #817c70; font-size: 16px; line-height: 1; flex-shrink: 0; transition: background .14s, color .14s; }
+.merge-doc-more:hover { background: #f1ebe2; color: var(--ink); }
+.merge-doc-del { height: 26px; padding: 0 7px; display: inline-flex; align-items: center; gap: 3px; border-radius: 7px; border: 1px solid #e6c8bc; background: #fff8f3; color: #a04735; font-size: 10px; font-weight: 700; white-space: nowrap; flex-shrink: 0; transition: background .14s, color .14s, border-color .14s; }
+.merge-doc-del:hover { color: #fff; background: #b54a36; border-color: #b54a36; }
+.merge-doc-del .ico { width: 13px; height: 13px; }
+.merge-source-empty { min-height: 148px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 16px 12px; border: 1px dashed #d4c8b7; border-radius: 12px; background: #fffdf8; color: #899188; }
+.merge-source-empty b { font: 700 13.5px/1.45 var(--serif); color: var(--ink-2); }
+.merge-source-empty span { max-width: 215px; font-size: 10px; line-height: 1.7; }
+.merge-empty-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.lib-footnote { display: flex; align-items: flex-start; gap: 5px; padding: 8px 10px 9px; background: #fffdf8; color: #8d958c; font-size: 9px; line-height: 1.6; flex-shrink: 0; }
+.lib-footnote .ico { color: var(--teal); flex-shrink: 0; margin-top: 1px; }
+
+/* 右键菜单 */
+.merge-ctx-menu { position: fixed; z-index: 188; min-width: 208px; max-width: 288px; padding: 5px; background: #fffdf8; border: 1px solid rgba(255, 255, 255, .85); border-radius: 12px; box-shadow: 0 18px 46px rgba(18, 29, 21, .27), 0 2px 6px rgba(18, 29, 21, .12); animation: mergeCtxPop .12s ease; }
+.merge-ctx-title { padding: 6px 9px 5px; margin-bottom: 4px; border-bottom: 1px solid #eee6da; color: #9a978b; font: 700 8.5px/1.2 var(--num); letter-spacing: 1.4px; }
+.merge-ctx-item { width: 100%; display: flex; align-items: center; gap: 8px; padding: 8px 9px; border-radius: 8px; text-align: left; color: #34423b; font-size: 11.5px; font-weight: 600; line-height: 1.45; }
+.merge-ctx-item:hover { background: #f6efe5; color: var(--ink); }
+.merge-ctx-item.danger { color: #ad4737; }
+.merge-ctx-item.danger:hover { background: #fceddf; color: #a23c2b; }
+.merge-ctx-item .ico { flex-shrink: 0; color: currentColor; }
+@keyframes mergeCtxPop { from { opacity: 0; transform: translateY(-4px) scale(.97); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1500px) {
+  .merge-doc-cover { display: none; }
+  .merge-grid { grid-template-columns: 272px minmax(0, 1fr) 330px; gap: 12px; padding: 0 18px 18px; }
+  .mgr-head { padding: 22px 24px 15px; }
+  .mgr-head h1 { font-size: 25px; }
+  .merge-titlebar { padding-left: 24px; padding-right: 24px; }
+  .merge-guide { padding: 6px 10px; gap: 5px; font-size: 10px; }
+  .guide-line { width: 16px; }
+  .mg-col-head { padding: 12px 12px; }
+  .lib-actions { padding: 9px 10px 0; flex-wrap: wrap; row-gap: 5px; }
+  .pick-toolbar, .seq-toolbar { flex-wrap: wrap; row-gap: 6px; }
+  .seq-summary { padding-left: 10px; padding-right: 10px; }
+  .seq-stat { padding-left: 7px; padding-right: 7px; }
+}
+@media (max-width: 1360px) {
+  .merge-grid { grid-template-columns: 252px minmax(0, 1fr) 306px; gap: 11px; padding: 0 16px 16px; }
+  .mgr-head { padding: 19px 20px 13px; }
+  .merge-titlebar { padding-left: 20px; padding-right: 20px; }
+  .lib-count { min-width: 100%; order: 5; flex-basis: 100%; }
+  .merge-doc-cover { width: 30px; height: 41px; }
+  .mg-col-head h3 { font-size: 13.5px; }
+}
+@media (max-width: 1180px) {
+  .merge-grid { grid-template-columns: 230px minmax(0, 1fr) 278px; gap: 10px; padding: 0 14px 14px; }
+  .merge-guide { display: none; }
+  .merge-doc-del span { display: none; }
+  .merge-doc-del { padding: 0 6px; }
+  .lib-footnote { font-size: 8.5px; }
+}

@@ -1,0 +1,16 @@
+Moheng PDF / 墨衡 PDF
+Copyright 2026 Moheng PDF Contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. See the License for the
+specific language governing permissions and limitations under the License.
+
+Third-party components are NOT relicensed under the Apache License, Version 2.0.
+Their licenses and attribution notices are documented in THIRD_PARTY_NOTICES.md
+and the licenses/ directory. The source repository intentionally excludes
+prebuilt third-party runtimes and binaries (for example LibreDWG, Ghostscript,
+Tesseract, WebView2 assemblies and the portable Python runtime); obtain them
+under their own license terms.

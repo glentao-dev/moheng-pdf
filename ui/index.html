@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#17201d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="墨衡 PDF">
+  <meta name="application-name" content="墨衡 PDF">
+  <title>墨衡 PDF · 本地文档工作室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8563b'/%3E%3Cpath d='M16 22h32v6H16zm0 12h28v6H16zm0 12h20v6H16z' fill='%23fffaf0'/%3E%3C/svg%3E">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/workspace.css">
+  <link rel="stylesheet" href="/extensions.css">
+  <link rel="stylesheet" href="/translation.css">
+  <link rel="stylesheet" href="/mobile.css">
+  <link rel="stylesheet" href="/desktop.css">
+  <link rel="stylesheet" href="/editorial.css">
+  <link rel="stylesheet" href="/merge.css">
+  <link rel="stylesheet" href="/richcopy.css">
+ <link rel="stylesheet" href="/workspace54.css">
+ <link rel="stylesheet" href="/page-setup.css">
+ <link rel="stylesheet" href="/file-center.css">
+  <link rel="stylesheet" href="/suite.css">
+  <link rel="stylesheet" href="/ext-host.css">
+  <link rel="stylesheet" href="/batch6.css">
+  <link rel="stylesheet" href="/cad.css">
+  <link rel="stylesheet" href="/cad-office.css">
+</head>
+<body class="desktop-shell">
+  <!-- 5.0 原生桌面标题栏：由 WebView2 宿主接管拖动、最小化、最大化与关闭。 -->
+  <header id="shellTitlebar" class="dt-titlebar" aria-label="墨衡 PDF 窗口栏">
+    <div class="dt-brand" aria-hidden="true">
+      <span class="dt-seal">墨</span>
+      <span class="dt-brand-words"><b>墨衡</b><small>PDF STUDIO</small></span>
+    </div>
+    <span class="dt-sep"></span>
+    <div class="dt-doc" title="当前文档与保存状态">
+      <span class="dt-doc-led"></span>
+      <span id="dtDocTitle" class="dt-doc-title">首页 · 本地文档工作台</span>
+      <span id="dtDocMeta" class="dt-doc-meta">就绪</span>
+    </div>
+    <div class="dt-drag" aria-hidden="true"></div>
+    <button id="dtCommand" class="dt-cmd" type="button" title="打开命令面板 (Ctrl+K)" aria-label="打开命令面板">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <span>搜索命令、工具与文档</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="dt-tools">
+      <button class="dt-tool" type="button" data-shell-action="panels" title="折叠 / 展开侧栏 (Ctrl+Shift+B)" aria-label="折叠或展开侧栏">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></svg>
+      </button>
+      <button class="dt-tool" type="button" data-shell-action="focus" title="沉浸阅读 (Ctrl+Shift+F)" aria-label="切换沉浸阅读">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M7 12h10"/></svg>
+      </button>
+    </div>
+    <div class="dt-window-buttons" aria-label="窗口控制">
+      <button class="dt-win-btn" type="button" data-shell-action="minimize" title="最小化" aria-label="最小化"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 6h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></button>
+      <button class="dt-win-btn" type="button" data-shell-action="maximize" title="最大化 / 还原" aria-label="最大化或还原"><svg viewBox="0 0 12 12" width="11" height="11"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="0.6" stroke="currentColor" stroke-width="1.15" fill="none"/></svg></button>
+      <button class="dt-win-btn dt-close" type="button" data-shell-action="close" title="关闭" aria-label="关闭"><svg viewBox="0 0 12 12" width="11" height="11"><path d="m2.5 2.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" fill="none"/></svg></button>
+    </div>
+  </header>
+
+  <div id="app">
+    <aside class="rail" aria-label="工作模式">
+      <div class="rail-brand" title="墨衡 PDF 5.0 · 本地文档工作室">
+        <span class="brand-mark">墨</span>
+        <span class="rail-brand-name">墨衡</span>
+        <span class="rail-brand-sub">PDF STUDIO</span>
+      </div>
+      <span class="rail-caption">工作台</span>
+      <nav class="top-tabs rail-nav" aria-label="工作模式">
+        <button class="top-tab" data-action="set-tab" data-tab="file" data-rail-ico="file"><span>文件</span></button>
+        <button class="top-tab" data-action="set-tab" data-tab="suite" data-rail-ico="suite"><span>套件</span></button>
+        <button class="top-tab active" data-action="set-tab" data-tab="read" data-rail-ico="home"><span>阅读台</span></button>
+        <button class="top-tab" data-action="set-tab" data-tab="pages" data-rail-ico="pages"><span>页面</span></button>
+        <button class="top-tab" data-action="set-tab" data-tab="cad" data-rail-ico="edit"><span>CAD</span></button>
+        <button class="top-tab" data-action="set-tab" data-tab="merge" data-rail-ico="merge"><span>组装</span></button>
+        <button class="top-tab" data-action="set-tab" data-tab="convert" data-rail-ico="convert"><span>转换</span></button>
+        <button class="top-tab" data-action="set-tab" data-tab="compare" data-rail-ico="compare"><span>对比</span></button>
+        <button class="top-tab" data-action="set-tab" data-tab="editorial" data-rail-ico="editorial"><span>编辑</span></button>
+        <button class="top-tab" data-action="set-tab" data-tab="ebooks" data-rail-ico="books"><span>书库</span></button>
+        <button class="top-tab" data-action="set-tab" data-tab="tools" data-rail-ico="engine"><span>引擎</span></button>
+      </nav>
+      <div class="rail-foot">
+        <div class="rail-local" title="所有文档与版本保存在本机"><i></i><span>本地模式</span></div>
+        <div class="rail-version">V5 <span>·</span> 原生工作台</div>
+      </div>
+    </aside>
+
+    <div class="app-column">
+      <div id="docTabs" class="doc-tabs-bar" aria-label="已打开文件栏"></div>
+      <header class="topbar">
+        <div class="topbar-context">
+          <span id="contextEyebrow" class="context-eyebrow">墨衡 · 阅读台</span>
+          <h1 id="contextTitle">把文档，放在案头。</h1>
+          <span class="context-rule"></span>
+          <span id="contextDesc" class="context-desc">本地优先 · 以当前文档为中心</span>
+        </div>
+        <div class="top-actions">
+          <button class="top-btn tr-top-btn" data-tr="open" title="多语言翻译：划词、整页或整章（Alt+T）"><span class="tr-tbtn-glyph">译</span>翻译</button>
+          <button class="top-btn" data-action="batch-center-open" title="批量处理多个 PDF：压缩、PDF 版本、PDF/A-2b 与 OCR"><i data-ico="layers"></i>批量处理</button>
+          <button class="top-btn" data-action="open-file" title="打开 PDF、Office、CAD 或图片（Ctrl+O）"><i data-ico="folder"></i>打开</button>
+          <button class="top-btn" data-action="open-save-center" title="保存新版本，或另存任意历史版本为 PDF / 其他格式"><i data-ico="save"></i>保存 / 另存为</button>
+          <button class="top-btn" data-action="open-print" title="打印当前文档（Ctrl+P）"><i data-ico="print"></i>打印</button>
+          <button class="top-btn primary" data-action="set-tab" data-tab="convert" title="把当前文档导出为其他格式"><i data-ico="export"></i>导出</button>
+        </div>
+      </header>
+      <div id="ribbon" class="ribbon"></div>
+
+      <main id="content">
+        <section id="view-read" class="view active">
+          <aside id="pageSidebar" class="page-sidebar"></aside>
+          <div id="readerArea" class="reader-area">
+            <div id="welcome" class="welcome"></div>
+            <div id="pageStage" class="page-stage" hidden>
+              <div id="pageScroll" class="page-scroll">
+                <div id="pageSurface" class="page-surface"></div>
+              </div>
+            </div>
+          </div>
+          <aside id="inspector" class="inspector"></aside>
+        </section>
+
+        <section id="view-pages" class="view pages-view">
+          <aside id="editSidebar" class="page-sidebar"></aside>
+          <div id="editMain" class="edit-main"></div>
+          <aside id="editInspector" class="inspector"></aside>
+        </section>
+        <section id="view-cad" class="view"></section>
+
+        <section id="view-merge" class="view"></section>
+        <section id="view-convert" class="view"></section>
+        <section id="view-compare" class="view"></section>
+        <section id="view-editorial" class="view"></section>
+        <section id="view-ebooks" class="view"></section>
+        <section id="view-tools" class="view"></section>
+        <section id="view-file" class="view"></section>
+        <section id="view-suite" class="view"></section>
+      </main>
+
+      <footer class="statusbar">
+        <div class="status-left">
+  <span class="status-brand"><i data-ico="shield"></i>墨衡 PDF <b id="versionTag">6.4</b></span>
+          <span id="statusText" class="status-text">正在连接本地文档引擎…</span>
+        </div>
+        <div id="statusDoc" class="status-doc"></div>
+        <div id="pageControls" class="page-controls"></div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="dropOverlay" class="drop-overlay" hidden>
+    <div class="drop-card"><div class="drop-icon"><i data-ico="upload"></i></div><h2>松手放入墨衡 PDF</h2><p id="dropHint">单个文档直接阅读；多个文档自动进入合并组装台。</p></div>
+  </div>
+  <div id="trRoot"></div>
+  <div id="busy" class="busy" hidden><div class="busy-card"><span class="spinner"></span><b id="busyText">正在处理当前文档…</b><small>操作在本地完成，请稍候</small></div></div>
+  <div id="modalRoot"></div>
+  <div id="shellOverlayRoot"></div>
+  <div id="toastRoot" class="toast-root"></div>
+ <input id="fileInput" type="file" hidden multiple accept=".pdf,.ofd,.docx,.doc,.xlsx,.xls,.pptx,.odt,.ods,.odp,.rtf,.txt,.md,.html,.htm,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.svg,.dxf,.dwg,.csv,.gif,.wps,.markdown">
+ <input id="folderInput" type="file" hidden multiple webkitdirectory accept=".pdf,.ofd,.docx,.doc,.xlsx,.xls,.pptx,.odt,.ods,.odp,.rtf,.txt,.md,.html,.htm,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.svg,.dxf,.dwg,.csv,.gif,.wps,.markdown">
+ <input id="mergeInput" type="file" hidden multiple accept=".pdf,.ofd,.docx,.doc,.xlsx,.xls,.pptx,.odt,.ods,.odp,.rtf,.txt,.md,.html,.htm,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.svg,.dxf,.dwg,.csv,.gif,.wps,.markdown">
+ <input id="officeInput" type="file" hidden multiple accept=".docx,.doc,.xlsx,.xls,.pptx,.odt,.ods,.odp,.rtf,.txt,.md,.markdown,.html,.htm,.wps,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.gif,.svg,.dxf,.dwg,.csv,.pdf,.ofd">
+  <input id="ebookInput" type="file" hidden multiple accept=".epub,.mobi,.azw,.azw3,.fb2,.fbz,.txt,.md,.markdown,.html,.htm,.xhtml,.cbz">
+  <script src="/app.js"></script>
+  <script src="/workflows.js"></script>
+  <script src="/actions.js"></script>
+  <script src="/merge-tools.js"></script>
+  <script src="/extensions.js"></script>
+  <script src="/translation.js"></script>
+  <script src="/mobile.js"></script>
+  <script src="/ingest.js"></script>
+  <script src="/editorial.js"></script>
+ <script src="/richcopy.js"></script>
+ <script src="/menu-kit.js"></script>
+ <script src="/workspace54.js"></script>
+ <script src="/page-setup.js"></script>
+ <script src="/file-center.js"></script>
+ <script src="/suite.js"></script>
+ <script src="/batch6.js"></script>
+ <script src="/cad.js"></script>
+ <script src="/cad-office.js"></script>
+ <script src="/shell.js"></script>
+ <script src="/i18n.js"></script>
+ <script src="/i18n.extra.js"></script>
+ <script src="/ext-host.js"></script>
+</body>
+</html>

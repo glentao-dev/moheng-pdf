@@ -1,0 +1,11 @@
+/* 墨衡 5.3 · 保真复制框选层与文字修改模式 */
+.page-surface.region-mode { cursor: crosshair; user-select: none; }
+.page-surface.region-mode .text-layer { pointer-events: none; }
+.region-selection { position: absolute; z-index: 30; border: 1.5px dashed var(--accent); background: rgba(207, 91, 63, .16); box-shadow: 0 0 0 1px rgba(255, 255, 255, .82); border-radius: 2px; pointer-events: none; }
+.region-hint { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 36; display: flex; align-items: center; gap: 7px; max-width: calc(100% - 40px); padding: 9px 15px; border-radius: 22px; background: rgba(23, 32, 29, .93); color: #fff7eb; font-size: 11px; line-height: 1.5; box-shadow: 0 12px 28px rgba(10, 18, 14, .28); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.region-hint .ico { color: #f1b79d; flex-shrink: 0; }
+.page-surface.edit-text-mode { box-shadow: 0 0 0 2px var(--accent), 0 22px 48px -13px rgba(45, 34, 20, .25); }
+.page-surface.edit-text-mode .text-layer span { background: rgba(207, 91, 63, .085); border-bottom: 1px dashed rgba(207, 91, 63, .55); cursor: text; transition: background .12s; }
+.page-surface.edit-text-mode .text-layer span:hover { background: rgba(207, 91, 63, .22); }
+.page-surface.edit-text-mode { cursor: text; }
+@media (max-width: 1620px) { .ribbon-note { display: none; } }

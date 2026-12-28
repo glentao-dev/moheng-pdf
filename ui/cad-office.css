@@ -1,0 +1,43 @@
+/* 墨衡 PDF 6.4 · CAD 办公输出面板 */
+.modal-card.cad-office-modal { width: min(1160px, 97vw); max-width: 1160px; max-height: 92vh; }
+.cad-office-body { padding: 0 16px 14px; overflow-y: auto; background: #fbfaf5; }
+.co-top { display: flex; align-items: flex-end; gap: 14px; padding: 8px 0 10px; border-bottom: 1px solid var(--line-soft); flex-wrap: wrap; }
+.co-project { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 240px; }
+.co-project>span { font-size: 10px; font-weight: 700; color: var(--ink-3); }
+.co-project .input { height: 34px; font-size: 12px; }
+.co-docinfo { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 10px; color: var(--ink-3); }
+.co-docinfo b { font-size: 12px; color: var(--ink-2); }
+.co-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 11px 0 9px; }
+.co-actions .btn.teal { background: #1d7b70; border-color: #1d7b70; color: #fff; }
+.co-file-btn { position: relative; overflow: hidden; cursor: pointer; }
+.co-file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.co-help { border: 1px solid #c9e0d4; background: #f1faf5; border-radius: 10px; padding: 10px 13px; margin-bottom: 10px; }
+.co-help h3 { margin: 0 0 5px; font: 600 12px var(--serif); color: #185b4b; }
+.co-help ol { margin: 0; padding-left: 18px; }
+.co-help li { font-size: 10.5px; line-height: 1.75; color: #3d574e; margin-bottom: 2px; }
+.co-help code { font: 10px var(--mono); background: rgba(255,255,255,.75); padding: 0 4px; border-radius: 3px; }
+.co-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 42px 14px; color: var(--ink-3); text-align: center; }
+.co-empty p { margin: 0; font-size: 11.5px; }
+.co-result { margin-top: 4px; border: 1px solid var(--line-soft); border-radius: 11px; background: #fff; overflow: hidden; }
+.co-stats { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; padding: 9px 11px; background: #f6f9f6; border-bottom: 1px solid var(--line-soft); font-size: 10.5px; color: #52665d; }
+.co-stats span { padding: 3px 8px; border-radius: 7px; background: #edf2ef; }
+.co-stats span.ok { background: #e3f3eb; color: #176c56; }
+.co-stats span.warn { background: #fdeee4; color: #9b4c2b; }
+.co-stats span.delta { background: #fff4dc; color: #8b611c; }
+.co-stats b { font-family: var(--mono); }
+.co-table-wrap { max-height: 290px; overflow: auto; }
+.co-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+.co-table th { position: sticky; top: 0; z-index: 1; background: #f0f5f2; color: #385349; font-weight: 600; text-align: left; padding: 6px 8px; border-bottom: 1px solid #dbe5df; white-space: nowrap; }
+.co-table td { padding: 5px 8px; border-bottom: 1px solid #edf0ec; color: #3d5149; vertical-align: top; }
+.co-table td.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+.co-badge { font-size: 9.5px; padding: 2px 6px; border-radius: 5px; white-space: nowrap; }
+.co-badge.ok { background: #e3f3eb; color: #176c56; }
+.co-badge.warn { background: #fdeee4; color: #9b4c2b; }
+.co-badge.delta { background: #fff4dc; color: #8b611c; }
+.co-path-row { display: flex; align-items: center; gap: 7px; padding: 8px 11px; border-top: 1px dashed var(--line-soft); flex-wrap: wrap; font-size: 10.5px; }
+.co-ok { font-weight: 700; color: #176c56; flex-shrink: 0; }
+.co-label { font-weight: 700; color: var(--ink-2); flex-shrink: 0; }
+.co-path { flex: 1; min-width: 160px; font: 10px var(--mono); color: #5c6e66; word-break: break-all; }
+.co-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--line-soft); color: var(--ink-3); font-size: 10px; }
+.co-footer code { font: 9.5px var(--mono); background: #eef3ef; padding: 1px 4px; border-radius: 3px; }
+@media (max-width: 760px) { .co-docinfo { align-items: flex-start; } .co-actions .btn { flex: 1 1 auto; justify-content: center; } .co-actions .co-file-btn { flex: 1 1 auto; } }
